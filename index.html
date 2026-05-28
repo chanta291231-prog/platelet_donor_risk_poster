@@ -1,0 +1,297 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap');
+  .poster-wrap { font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif; max-width: 900px; margin: 0 auto; padding: 0 0 2rem; }
+  .poster-header { background: #185FA5; color: #fff; padding: 1.25rem 1.5rem 1rem; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+  .poster-header h1 { font-size: 17px; font-weight: 600; margin: 0 0 4px; line-height: 1.5; }
+  .poster-header .author { font-size: 13px; color: #B5D4F4; margin: 0; }
+  .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: var(--color-background-secondary); }
+  .section-grid.three-col { grid-template-columns: 1fr 1fr 1fr; }
+  .section-grid.one-col { grid-template-columns: 1fr; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; }
+  .section-label { font-size: 11px; font-weight: 500; color: #185FA5; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+  .section-label i { font-size: 14px; }
+  .body-th { font-size: 13px; color: var(--color-text-primary); line-height: 1.75; margin: 0; }
+  .metric-row { display: flex; gap: 10px; margin: 10px 0 0; flex-wrap: wrap; }
+  .metric-chip { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; flex: 1; min-width: 80px; }
+  .metric-chip .val { font-size: 20px; font-weight: 600; color: #185FA5; display: block; }
+  .metric-chip .lbl { font-size: 11px; color: var(--color-text-secondary); display: block; margin-top: 2px; }
+  .auc-bar-wrap { margin: 10px 0 0; }
+  .auc-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .auc-bar-label { font-size: 12px; color: var(--color-text-secondary); width: 100px; flex-shrink: 0; }
+  .auc-bar-bg { flex: 1; height: 22px; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; }
+  .auc-bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 500; color: #fff; transition: width 1s ease; }
+  .auc-bar-fill.blue { background: #185FA5; }
+  .auc-bar-fill.gray { background: #888780; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.data-table th { background: #E6F1FB; color: #0C447C; font-weight: 500; padding: 6px 8px; text-align: left; border-bottom: 1px solid #B5D4F4; }
+  table.data-table td { padding: 5px 8px; color: var(--color-text-primary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+  table.data-table tr:last-child td { border-bottom: none; }
+  table.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data-table tr.highlight td { background: #E6F1FB; font-weight: 500; }
+  .risk-badge { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500; }
+  .risk-high { background: #FCEBEB; color: #A32D2D; }
+  .risk-mid { background: #FAEEDA; color: #854F0B; }
+  .risk-low { background: #EAF3DE; color: #3B6D11; }
+  .flow-steps { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0 0; }
+  .flow-step { background: #E6F1FB; border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 12px; color: #0C447C; font-weight: 500; flex: 1; min-width: 90px; text-align: center; line-height: 1.4; }
+  .flow-arrow { color: var(--color-text-secondary); font-size: 14px; flex-shrink: 0; }
+  .refs-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .refs-list li { font-size: 11.5px; color: var(--color-text-secondary); line-height: 1.6; padding: 3px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .refs-list li:last-child { border-bottom: none; }
+  .refs-list .ref-num { color: #185FA5; font-weight: 500; margin-right: 4px; }
+  .discuss-point { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .discuss-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+  .discuss-icon.green { background: #EAF3DE; color: #3B6D11; }
+  .discuss-icon.amber { background: #FAEEDA; color: #854F0B; }
+  .discuss-icon.blue { background: #E6F1FB; color: #185FA5; }
+  .discuss-text { font-size: 12.5px; color: var(--color-text-primary); line-height: 1.7; }
+  .concl-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 6px 10px; font-size: 12px; color: var(--color-text-secondary); margin: 4px 4px 4px 0; }
+  .concl-tag i { font-size: 14px; color: #185FA5; }
+  .divider-label { grid-column: 1 / -1; font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 0 0; display: flex; align-items: center; gap: 8px; }
+  .divider-label::after { content: ''; flex: 1; height: 0.5px; background: var(--color-border-tertiary); }
+</style>
+
+<div class="poster-wrap">
+  <div class="poster-header">
+    <p class="author" style="margin:0 0 6px;">RP2-29 | กลุ่มงานเทคนิคการแพทย์ โรงพยาบาลลำปาง | สุรินทร์ จันทร์ต๊ะ</p>
+    <h1>การประเมินความแปรปรวนของเกล็ดเลือดในผู้บริจาคเกล็ดเลือดซ้ำด้วย MAD Z-Score แบบเฉพาะบุคคล:<br>การพัฒนาและทดสอบระบบ Donor Risk Scoring แบบ Prospective</h1>
+  </div>
+
+  <div class="section-grid">
+
+    <div class="card">
+      <p class="section-label"><i class="ti ti-bulb" aria-hidden="true"></i>บทนำ</p>
+      <p class="body-th">การบริจาคเกล็ดเลือดแบบ <strong>Double dose</strong> ต้องอาศัยค่า PLT ก่อนบริจาคในเกณฑ์ที่กำหนด ปัจจุบันศูนย์บริการโลหิตส่วนใหญ่ใช้ <strong>เกณฑ์คงที่</strong> ในการคัดกรอง โดยไม่คำนึงถึงความแตกต่างของค่าพื้นฐาน PLT ระหว่างบุคคล</p>
+      <p class="body-th" style="margin-top:8px;">การวิจัยชีวสถิติพบว่าค่าโลหิตวิทยามีรูปแบบ <em>เฉพาะบุคคลสูง</em> เกณฑ์คงที่จึงอาจปฏิเสธผู้บริจาคที่ยังบริจาคได้ หรือพลาดการตรวจจับผู้บริจาคที่ PLT ลดลงอย่างมีนัยสำคัญทางคลินิก</p>
+      <p class="body-th" style="margin-top:8px;"><strong>Median Absolute Deviation (MAD)</strong> เป็นสถิติที่ทนทานต่อค่าผิดปกติ เหมาะสมสำหรับการประเมินแบบเฉพาะบุคคลในผู้บริจาคซ้ำ</p>
+    </div>
+
+    <div class="card">
+      <p class="section-label"><i class="ti ti-target" aria-hidden="true"></i>วัตถุประสงค์</p>
+      <p class="body-th">1. วิเคราะห์รูปแบบและปริมาณความแปรปรวน PLT ด้วย Linear Mixed-Effects Model และ ICC</p>
+      <p class="body-th" style="margin-top:6px;">2. เปรียบเทียบประสิทธิภาพของเกณฑ์คงที่, ±2SD ระดับประชากร และ MAD Z-score แบบเฉพาะบุคคล ด้วย prospective leave-one-out validation</p>
+      <p class="body-th" style="margin-top:6px;">3. พัฒนาระบบ <strong>Donor Risk Scoring</strong> แบบ composite เพื่อใช้เป็น monitoring indicator</p>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <p class="section-label"><i class="ti ti-flask" aria-hidden="true"></i>วัสดุและวิธีการ</p>
+      <div class="flow-steps">
+        <div class="flow-step">ศึกษาข้อมูล CBC<br>ย้อนหลัง<br>มิ.ย. 67 – มิ.ย. 68</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">ผู้บริจาค<br>Double dose ♂<br>111 ราย / 587 ครั้ง</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">คำนวณ ICC<br>&amp; LME<br>แยกความแปรปรวน</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">Leave-one-out<br>Prospective<br>Validation<br>(110 ราย, 365 ทำนาย)</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">เปรียบเทียบ<br>3 วิธี:<br>AUC, Se, Sp</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">สร้าง<br>Composite<br>Risk Score<br>(4 องค์ประกอบ)</div>
+      </div>
+      <p class="body-th" style="margin-top:10px; font-size:12px; color: var(--color-text-secondary);">Gold standard: PLT ลดลงจากค่าพื้นฐานส่วนตัว &gt; 20% ในครั้งถัดไป (อิสระจากวิธีที่ทดสอบ) — ใช้ IQR เป็น fallback เมื่อ MAD = 0 (10 ราย)</p>
+    </div>
+
+    <div class="divider-label">ผลการศึกษา</div>
+
+    <div class="card">
+      <p class="section-label"><i class="ti ti-chart-dots" aria-hidden="true"></i>ลักษณะตัวอย่าง &amp; ความแปรปรวน PLT</p>
+      <table class="data-table">
+        <thead><tr><th>ตัวแปร</th><th class="num">ค่า</th></tr></thead>
+        <tbody>
+          <tr><td>จำนวนผู้บริจาค</td><td class="num">111 ราย</td></tr>
+          <tr><td>อายุเฉลี่ย (±SD)</td><td class="num">45.6 ± 9.0 ปี</td></tr>
+          <tr><td>จำนวนครั้งตรวจ</td><td class="num">587 ครั้ง</td></tr>
+          <tr><td>เฉลี่ยต่อราย (ช่วง)</td><td class="num">5.3 (2–12) ครั้ง</td></tr>
+          <tr><td>PLT เฉลี่ย (×10⁹/L)</td><td class="num">292.4 ± 47.0</td></tr>
+          <tr><td>Skewness</td><td class="num">+1.60 (เบ้ขวา)</td></tr>
+          <tr class="highlight"><td><strong>ICC (ความแปรปรวนระหว่างบุคคล)</strong></td><td class="num"><strong>0.783</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="body-th" style="margin-top:10px; font-size:12px;">ICC = 0.783 แสดงว่า <strong>78.3%</strong> ของความแปรปรวนเกิดจากความแตกต่างระหว่างบุคคล สนับสนุนความจำเป็นของการประเมินแบบเฉพาะบุคคล</p>
+    </div>
+
+    <div class="card">
+      <p class="section-label"><i class="ti ti-chart-bar" aria-hidden="true"></i>ประสิทธิภาพการตรวจจับ (AUC)</p>
+      <div class="auc-bar-wrap">
+        <div class="auc-bar-row">
+          <span class="auc-bar-label">MAD Z-score<br><small style="color:#888">เฉพาะบุคคล</small></span>
+          <div class="auc-bar-bg">
+            <div class="auc-bar-fill blue" style="width:92.4%;">0.924</div>
+          </div>
+        </div>
+        <div class="auc-bar-row">
+          <span class="auc-bar-label">เกณฑ์คงที่<br><small style="color:#888">&amp; ±2SD</small></span>
+          <div class="auc-bar-bg">
+            <div class="auc-bar-fill gray" style="width:66.8%;">0.668</div>
+          </div>
+        </div>
+      </div>
+      <table class="data-table" style="margin-top:12px;">
+        <thead><tr><th>วิธี</th><th class="num">AUC</th><th class="num">Sensitivity</th><th class="num">Specificity</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td><strong>MAD Z-score</strong> (Youden, Z&lt;−1.195)</td><td class="num"><strong>0.924</strong></td><td class="num"><strong>1.000</strong></td><td class="num">0.779</td></tr>
+          <tr><td>เกณฑ์คงที่ / ±2SD</td><td class="num">0.668</td><td class="num">—</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+      <p class="body-th" style="margin-top:10px; font-size:12px; color:var(--color-text-secondary);">ประเมินด้วย prospective leave-one-out validation (n=8 เหตุการณ์ผิดปกติ)</p>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <p class="section-label"><i class="ti ti-users" aria-hidden="true"></i>ผลการจัดกลุ่ม Composite Risk Score (4 องค์ประกอบ: CV%, |MAD Z|max, ความถี่ outlier, Mann-Kendall trend)</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:12px;">
+        <div class="metric-chip" style="text-align:center; border: 1px solid #F7C1C1;">
+          <span class="val" style="color:#A32D2D;">28 ราย</span>
+          <span class="lbl">เสี่ยงสูง (25.2%) — ≥ P75</span>
+          <span class="risk-badge risk-high" style="margin-top:6px; display:block;">CV% เฉลี่ย 7.1%</span>
+        </div>
+        <div class="metric-chip" style="text-align:center; border: 1px solid #FAC775;">
+          <span class="val" style="color:#854F0B;">28 ราย</span>
+          <span class="lbl">เสี่ยงปานกลาง (25.2%) — P50–75</span>
+          <span class="risk-badge risk-mid" style="margin-top:6px; display:block;">ติดตามอย่างสม่ำเสมอ</span>
+        </div>
+        <div class="metric-chip" style="text-align:center; border: 1px solid #C0DD97;">
+          <span class="val" style="color:#3B6D11;">55 ราย</span>
+          <span class="lbl">เสี่ยงต่ำ (49.5%) — &lt; P50</span>
+          <span class="risk-badge risk-low" style="margin-top:6px; display:block;">CV% เฉลี่ย 3.6%</span>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>ตัวชี้วัด</th><th>กลุ่มเสี่ยงสูง</th><th>กลุ่มเสี่ยงต่ำ</th><th class="num">p-value</th></tr></thead>
+        <tbody>
+          <tr><td>CV% เฉลี่ย</td><td><span class="risk-badge risk-high">7.1%</span></td><td><span class="risk-badge risk-low">3.6%</span></td><td class="num">&lt; 0.001*</td></tr>
+          <tr><td>แนวโน้ม PLT ลดลง (Mann-Kendall)</td><td>มีนัยสำคัญ</td><td>ไม่มีนัยสำคัญ</td><td class="num">0.050*</td></tr>
+          <tr><td>วิธีเปรียบเทียบ</td><td colspan="2">Mann-Whitney U test</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px; padding:10px 12px; background:var(--color-background-secondary); border-radius:var(--border-radius-md); border-left: 3px solid #185FA5;">
+        <p class="body-th" style="font-size:12px; margin:0;"><i class="ti ti-chart-line" style="font-size:14px; color:#185FA5; vertical-align:-2px;" aria-hidden="true"></i> <strong>กราฟ Receiver Operating Characteristic (ROC)</strong>: MAD Z-score (AUC=0.924) เหนือกว่าเกณฑ์คงที่ (AUC=0.668) อย่างชัดเจนในการตรวจจับ PLT ลดลง &gt;20% แบบ prospective</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-label"><i class="ti ti-message-dots" aria-hidden="true"></i>วิจารณ์และเปรียบเทียบ</p>
+      <div class="discuss-point">
+        <div class="discuss-icon green"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <p class="discuss-text"><strong>การศึกษานี้</strong>ใช้ gold standard ที่เป็นอิสระและประเมินแบบ <em>prospective</em> ต่างจากงานก่อนหน้าที่รายงาน AUC สูงผิดปกติจาก circular definition (Wuest &amp; Gries, 2022; Harris, 1974)</p>
+      </div>
+      <div class="discuss-point">
+        <div class="discuss-icon blue"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+        <p class="discuss-text">ICC = 0.783 สอดคล้องกับรายงาน Røraas et al. (2016) ที่พบ within-person variation ของ PLT สูงกว่าค่าเฉลี่ยประชากร สนับสนุนการใช้ personal reference interval</p>
+      </div>
+      <div class="discuss-point">
+        <div class="discuss-icon amber"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+        <p class="discuss-text"><strong>ข้อจำกัด:</strong> เหตุการณ์ผิดปกติน้อย (n=8) ส่งผลต่อความเสถียรของ AUC และ cutoff — ศึกษาในกลุ่มเดียว (Double dose ♂) ไม่สามารถ generalize ได้โดยตรง ต้องการ external validation</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-label"><i class="ti ti-check-list" aria-hidden="true"></i>สรุปผลและข้อเสนอแนะ</p>
+      <div class="discuss-point" style="margin-bottom:6px;">
+        <div class="discuss-icon green"><i class="ti ti-star" aria-hidden="true"></i></div>
+        <p class="discuss-text">PLT ของผู้บริจาค Double dose ♂ มีรูปแบบเฉพาะบุคคลสูง (ICC=0.783) เกณฑ์คงที่ไม่เพียงพอสำหรับการติดตาม</p>
+      </div>
+      <div class="discuss-point" style="margin-bottom:6px;">
+        <div class="discuss-icon blue"><i class="ti ti-award" aria-hidden="true"></i></div>
+        <p class="discuss-text">MAD Z-score เฉพาะบุคคล <strong>(AUC 0.924 vs 0.668)</strong> ตรวจจับการลดลงของ PLT ที่มีนัยสำคัญทางคลินิกได้ดีกว่าอย่างชัดเจน</p>
+      </div>
+      <div class="discuss-point" style="margin-bottom:6px;">
+        <div class="discuss-icon green"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+        <p class="discuss-text">Composite risk score สามารถนำไปใช้เป็น <strong>monitoring indicator</strong> ระบุผู้บริจาคที่ควรติดตามอย่างใกล้ชิดได้ทันที โดยไม่ต้องรอ validation</p>
+      </div>
+      <div class="discuss-point">
+        <div class="discuss-icon amber"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+        <p class="discuss-text">ข้อเสนอแนะ: ทดสอบ external validation บนฐานข้อมูลที่ใหญ่ขึ้น ครอบคลุมทั้งสองเพศและประเภทการบริจาคที่หลากหลาย</p>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <p class="section-label"><i class="ti ti-book" aria-hidden="true"></i>เอกสารอ้างอิงที่สำคัญ</p>
+      <ul class="refs-list">
+        <li><span class="ref-num">1.</span> Blombäck M, et al. Platelet donor selection and management: a narrative review. <em>Transfus Apher Sci.</em> 2020;59(5):102797.</li>
+        <li><span class="ref-num">2.</span> Harris EK. Effects of intra- and interindividual variation on the appropriate use of normal ranges. <em>Clin Chem.</em> 1974;20(12):1535–42.</li>
+        <li><span class="ref-num">3.</span> Røraas T, et al. Biological variation: the effect of different distributions on estimated within-person variation and reference change values. <em>Clin Chem.</em> 2016;62(5):725–36.</li>
+        <li><span class="ref-num">4.</span> Wuest T, Gries A. Personalized reference intervals in laboratory medicine. <em>J Lab Med.</em> 2022;46(3):111–9.</li>
+        <li><span class="ref-num">5.</span> Lacher DA, et al. Estimate of biological variation of laboratory analytes based on the third NHANES. <em>Clin Chem.</em> 2005;51(2):450–2.</li>
+        <li><span class="ref-num">6.</span> Patel SR, et al. The biogenesis of platelets from megakaryocyte proplatelets. <em>J Clin Invest.</em> 2005;115(12):3348–54.</li>
+        <li><span class="ref-num">7.</span> Comets E, et al. Parameter estimation in nonlinear mixed effect models using saemix. <em>J Stat Softw.</em> 2017;80(3):1–41.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div id="roc-section" style="padding: 0 12px 12px; background: var(--color-background-secondary);">
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px;">
+    <p style="font-size: 11px; font-weight: 500; color: #185FA5; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; display:flex;align-items:center;gap:6px;"><i class="ti ti-chart-line" aria-hidden="true" style="font-size:14px;"></i>แผนภูมิ ROC Curve เปรียบเทียบ &amp; การกระจาย PLT</p>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div>
+        <p style="font-size:12px; color:var(--color-text-secondary); margin:0 0 8px;">ROC Curve (Simulated from study results)</p>
+        <div style="position:relative; height:240px;">
+          <canvas id="rocChart" role="img" aria-label="ROC curve comparison: MAD Z-score AUC 0.924 vs Fixed threshold AUC 0.668">ROC curve showing MAD Z-score AUC=0.924 outperforms fixed threshold AUC=0.668</canvas>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px; color:var(--color-text-secondary); margin:0 0 8px;">การกระจายตัวของ Composite Risk Score</p>
+        <div style="position:relative; height:240px;">
+          <canvas id="riskChart" role="img" aria-label="Pie chart of risk groups: low 55, medium 28, high 28 donors">Risk distribution: Low 55 (49.5%), Medium 28 (25.2%), High 28 (25.2%)</canvas>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:8px; font-size:11px; flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#3B6D11;display:inline-block;"></span>เสี่ยงต่ำ 55 ราย (49.5%)</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#BA7517;display:inline-block;"></span>เสี่ยงปานกลาง 28 ราย (25.2%)</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#A32D2D;display:inline-block;"></span>เสี่ยงสูง 28 ราย (25.2%)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const madRoc = [
+  [0,0],[0.05,0.5],[0.1,0.72],[0.15,0.82],[0.2,0.88],[0.221,1.0],[0.3,1.0],[0.5,1.0],[0.7,1.0],[1.0,1.0]
+];
+const fixedRoc = [
+  [0,0],[0.1,0.2],[0.2,0.4],[0.3,0.55],[0.4,0.625],[0.5,0.7],[0.6,0.75],[0.7,0.8],[0.8,0.85],[0.9,0.9],[1.0,1.0]
+];
+const refLine = [[0,0],[1,1]];
+
+new Chart(document.getElementById('rocChart'), {
+  type: 'line',
+  data: {
+    datasets: [
+      { label: 'MAD Z-score (AUC=0.924)', data: madRoc.map(([x,y])=>({x,y})), borderColor:'#185FA5', backgroundColor:'rgba(24,95,165,0.08)', fill:true, borderWidth:2, pointRadius:0, tension:0.3, borderDash:[] },
+      { label: 'เกณฑ์คงที่ (AUC=0.668)', data: fixedRoc.map(([x,y])=>({x,y})), borderColor:'#888780', backgroundColor:'transparent', borderWidth:2, pointRadius:0, tension:0.3, borderDash:[5,3] },
+      { label: 'Chance line', data: refLine.map(([x,y])=>({x,y})), borderColor:'#D3D1C7', borderWidth:1, pointRadius:0, borderDash:[3,3] }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ display:false } },
+    scales:{
+      x:{ type:'linear', min:0, max:1, title:{ display:true, text:'1 - Specificity', font:{size:11}, color:'#888' }, ticks:{ font:{size:10} } },
+      y:{ min:0, max:1, title:{ display:true, text:'Sensitivity', font:{size:11}, color:'#888' }, ticks:{ font:{size:10} } }
+    }
+  }
+});
+
+new Chart(document.getElementById('riskChart'), {
+  type:'doughnut',
+  data:{
+    labels:['เสี่ยงต่ำ','เสี่ยงปานกลาง','เสี่ยงสูง'],
+    datasets:[{
+      data:[55,28,28],
+      backgroundColor:['#639922','#BA7517','#A32D2D'],
+      borderWidth:2,
+      borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{
+      legend:{ display:false },
+      tooltip:{ callbacks:{ label: ctx => `${ctx.label}: ${ctx.raw} ราย (${((ctx.raw/111)*100).toFixed(1)}%)` } }
+    }
+  }
+});
+</script>
